@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Litoral RJ | Loja Oficial</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+:root{--bg:#080e19;--panel:#101a2a;--panel2:#142238;--line:#22334b;--blue:#2584ff;--text:#f3f7ff;--muted:#8496ad}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.12)}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#0b1321;border-right:1px solid var(--line);padding:22px 15px;z-index:5}
+.logo{padding:12px 10px 24px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.logo h1{font-size:24px;letter-spacing:1px;color:white}
+.logo h1 span{color:var(--blue)}
+.logo small{display:block;margin-top:7px;color:#7088a5;letter-spacing:3px;font-size:10px}
+.nav-title{font-size:10px;color:#61758e;letter-spacing:2px;padding:10px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border:0;border-radius:9px;background:transparent;color:#a8b7ca;text-align:left;margin:4px 0;font-size:13px}
+.nav button .ico{width:23px;text-align:center;font-size:17px}
+.nav button.active,.nav button:hover{background:#152741;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.main{margin-left:245px;min-height:100vh}
+.topbar{height:75px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0c1523;gap:15px}
+.search{position:relative;width:min(420px,60%)}
+.search input{width:100%;background:#111e30;border:1px solid var(--line);padding:12px 15px 12px 40px;border-radius:10px;color:white;outline:none}
+.search input:focus{border-color:var(--blue)}
+.search span{position:absolute;left:14px;top:12px;color:var(--muted)}
+.cart{padding:10px 14px;background:#14243a;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.content{width:100%;max-width:none;padding:28px 32px}
+.hero{position:relative;overflow:hidden;border:1px solid #244a78;border-radius:16px;padding:35px;background:linear-gradient(115deg,#0f2037,#102d51 60%,#1359a7)}
+.hero:after{content:"✦";position:absolute;right:7%;top:15%;font-size:150px;color:#ffffff08}
+.hero .tag{color:#7cb8ff;font-size:11px;letter-spacing:3px;font-weight:bold}
+.hero h2{font-size:30px;margin:13px 0 8px}
+.hero p{color:#b8cce5;font-size:14px}
+.hero .line{width:45px;height:3px;background:var(--blue);margin-top:20px;border-radius:4px}
+.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:23px 0}
+.category{padding:15px 8px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:#a8b7ca;text-align:center;cursor:pointer;transition:.2s}
+.category span{display:block;font-size:22px;margin-bottom:9px}
+.category:hover,.category.active{background:#142b48;border-color:#267ce2;color:#fff}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:25px 0 16px}
+.heading h2{font-size:21px}
+.heading p{font-size:12px;color:var(--muted);margin-top:5px}
+.heading .count{color:#8296b0;font-size:12px}
+
+/* GRADE FIXA E RESPONSIVA */
+#produtos{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px;width:100%;align-items:stretch}
+.card{min-width:0;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}
+.card:hover{border-color:#347fd5;transform:translateY(-3px);box-shadow:0 12px 25px #0003}
+.photo{height:190px;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#142944,#102039);background-size:cover;background-position:center;position:relative}
+.photo .symbol{font-size:55px;color:#65aaff}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1425aa,transparent 60%);pointer-events:none}
+.info{padding:17px}
+.info .badge{display:inline-block;color:#7bb7ff;background:#152b47;border:1px solid #254b75;border-radius:5px;padding:5px 8px;font-size:9px;letter-spacing:1px;margin-bottom:10px}
+.info h3{font-size:16px;margin-bottom:7px}
+.info p{color:var(--muted);font-size:12px;min-height:16px;line-height:1.5}
+.price{font-size:23px;font-weight:bold;margin-top:16px}
+.price small{font-size:11px;color:#8093ac;font-weight:normal}
+.buy{width:100%;margin-top:15px;border:1px solid #2877d8;border-radius:8px;padding:11px;background:#1769ce;color:white;font-size:12px;font-weight:bold}
+.buy:hover{background:#2584ff}
+.empty{display:none;padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.footer{border-top:1px solid var(--line);padding:24px 32px;color:#60748d;font-size:11px;display:flex;justify-content:space-between}
+
+/* ADMIN */
+#admin{width:100%}
+.login{width:min(420px,100%);margin:50px auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:28px;text-align:center}
+.login .lock{font-size:35px;margin-bottom:15px}
+.login h2{margin-bottom:8px}
+.login p{color:var(--muted);font-size:13px}
+.login input,.admin-box input,.admin-box select{width:100%;padding:11px;background:#0a1422;border:1px solid var(--line);border-radius:8px;color:white;margin-top:7px;outline:none}
+.login input{margin:18px 0}
+.login button,.save,.create{width:100%;padding:12px;border:0;border-radius:8px;background:var(--blue);color:white;font-weight:bold}
+.admin-box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:18px}
+.admin-box h2{font-size:20px}
+.admin-box>p{color:var(--muted);font-size:12px;margin-top:6px}
+.admin-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.admin-tabs{display:flex;gap:9px;margin:14px 0}
+.admin-tab{flex:1;background:#101d2e;color:#9fb4cc;border:1px solid var(--line);padding:11px;border-radius:8px;font-weight:bold}
+.admin-tab.active{background:#1769ce;color:white;border-color:#2877d8}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-title span{font-size:11px;color:#79b3ff;background:#142a45;padding:7px 10px;border-radius:7px}
+.form-create{background:#0b1422;border:1px solid var(--line);border-radius:10px;padding:17px;margin:17px 0}
+.form-create h3{font-size:14px;margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid label,.admin-item label{font-size:11px;color:#8fa4be;display:block;margin-top:6px}
+.create{margin-top:15px}
+.admin-box select{margin:10px 0}
+#itensEdit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:15px}
+.admin-item{min-width:0;background:#0b1422;border:1px solid var(--line);border-radius:11px;padding:12px}
+.preview{height:130px;border-radius:8px;background:#172a43 center/cover;display:flex;align-items:center;justify-content:center;font-size:35px;margin-bottom:12px}
+.admin-item input{width:100%;min-width:0}
+.admin-item input[type=file]{font-size:10px;padding:8px}
+.remove{width:100%;border:1px solid #633a43;color:#ff9ba7;background:#29171f;padding:9px;border-radius:7px;margin-top:12px;font-size:11px}
+.save{margin-top:17px}
+.logout{width:100%;padding:11px;background:#1a293c;border:1px solid var(--line);border-radius:8px;color:#b7c8dc;margin-top:10px}
+.msg{color:#6de0a3;font-size:12px;margin-top:10px}
+.error{color:#ff9292;font-size:12px;margin-top:10px}
+
+
+/* PAGAMENTO E PEDIDOS */
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow:auto;padding:18px;align-items:center;justify-content:center}
+.modal.aberto{display:flex}
+.pagamento{width:min(560px,100%);background:#101a2a;border:1px solid #2b4260;border-radius:16px;padding:22px;position:relative}
+.pagamento h2{font-size:22px;margin-bottom:8px}
+.pagamento .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.pagamento label{display:block;color:#9bb0c9;font-size:12px;margin:12px 0 5px}
+.pagamento input{width:100%;background:#0a1422;border:1px solid var(--line);border-radius:8px;color:white;padding:11px;outline:none}
+.pixbox{padding:14px;background:#0b1422;border:1px solid #244a78;border-radius:10px;margin:15px 0}
+.pixbox strong{display:block;font-size:19px;letter-spacing:1px;margin:8px 0;overflow-wrap:anywhere}
+.pixbox button{border:0;background:#1769ce;color:white;padding:9px 12px;border-radius:7px;font-size:12px}
+.pagamento .confirmar{width:100%;border:0;border-radius:8px;background:#1769ce;color:#fff;padding:12px;font-weight:bold;margin-top:16px}
+.pagamento .cancelar{width:100%;border:1px solid var(--line);border-radius:8px;background:#18263a;color:#c5d4e6;padding:10px;margin-top:8px}
+#comprovante{font-size:11px}
+.order-list{display:grid;gap:12px;margin-top:15px}
+.order{background:#0b1422;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.order-status{font-size:10px;padding:6px 8px;border-radius:6px;background:#173524;color:#83e8ad}
+.order-status.expirado{background:#3b2528;color:#ff9da7}
+.order-details{font-size:12px;color:#9db0c8;line-height:1.7;margin-top:10px;overflow-wrap:anywhere}
+.order-details b{color:#f2f6ff}
+.order img{display:block;max-width:100%;width:min(320px,100%);max-height:300px;object-fit:contain;background:#111e30;border-radius:8px;margin-top:10px}
+.order-actions{display:flex;gap:8px;margin-top:12px}
+.order-actions button{flex:1;border:0;border-radius:7px;padding:10px;font-size:11px;font-weight:bold}
+.finish-order{background:#16804b;color:#fff}
+.delete-order{background:#33202a;color:#ffabb5;border:1px solid #633a43!important}
+.orders-empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:500px){.modal{padding:8px}.pagamento{padding:14px}.pagamento h2{font-size:18px}.pixbox strong{font-size:15px}.order{padding:10px}.order-actions{flex-direction:column}}
+
+/* RESPONSIVIDADE */
+@media(max-width:1200px){
+.content{padding:22px}
+#produtos{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+.categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+#itensEdit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+.sidebar{width:75px;padding:12px 7px}
+.logo{padding:10px 0;text-align:center}
+.logo h1{font-size:11px}
+.logo small{display:none}
+.nav-title{display:none}
+.nav button{justify-content:center;padding:13px 4px}
+.nav button .ico{font-size:19px}
+.nav button .txt{display:none}
+.main{margin-left:75px}
+.topbar{padding:0 15px}
+.content{padding:17px}
+.hero{padding:25px}
+.hero h2{font-size:25px}
+#produtos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:500px){
+.content{padding:12px}
+.topbar{height:62px}
+.search{width:75%}
+.search input{padding:10px 10px 10px 35px;font-size:12px}
+.cart{padding:8px;font-size:11px}
+.hero{padding:20px}
+.hero h2{font-size:20px}
+.hero p{font-size:12px}
+.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.category{padding:11px 5px;font-size:10px}
+.category span{font-size:19px}
+#produtos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+.photo{height:125px}
+.info{padding:11px}
+.info h3{font-size:13px}
+.info p{font-size:10px}
+.price{font-size:18px;margin-top:12px}
+.buy{font-size:10px;padding:10px}
+#itensEdit{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.footer{padding:17px;display:block}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><h1>LITORAL <span>RJ</span></h1><small>ROLEPLAY STORE</small></div>
+<nav class="nav">
+<div class="nav-title">CATEGORIAS</div>
+<button class="active" onclick="abrir('vips',this)"><span class="ico">♛</span><span class="txt">VIPs</span></button>
+<button onclick="abrir('veiculos',this)"><span class="ico">🚘</span><span class="txt">Veículos VIPs</span></button>
+<button onclick="abrir('casas',this)"><span class="ico">⌂</span><span class="txt">Casas VIPs</span></button>
+<button onclick="abrir('cpf',this)"><span class="ico">▤</span><span class="txt">CPF VIP</span></button>
+<button onclick="abrir('skins',this)"><span class="ico">♙</span><span class="txt">Skin VIP</span></button>
+<button onclick="abrir('combos',this)"><span class="ico">✦</span><span class="txt">Combos VIPs</span></button>
+<div class="nav-title" style="margin-top:20px">SISTEMA</div>
+<button onclick="abrir('admin',this)"><span class="ico">⚙</span><span class="txt">Área ADM</span></button>
+</nav>
+</aside>
+
+<div class="main">
+<header class="topbar">
+<div class="search"><span>⌕</span><input id="pesquisa" placeholder="Pesquisar produto..." oninput="render()"></div>
+<div class="cart">🛒 Carrinho <b id="carrinho">0</b></div>
+</header>
+
+<main class="content">
+<section class="hero">
+<div class="tag">LITORAL RJ • LOJA OFICIAL</div>
+<h2>ELEVE SUA EXPERIÊNCIA</h2>
+<p>Benefícios exclusivos para transformar sua jornada no servidor.</p>
+<div class="line"></div>
+</section>
+
+<div class="categories">
+<div class="category active" onclick="abrir('vips')"><span>♛</span>VIPs</div>
+<div class="category" onclick="abrir('veiculos')"><span>🚘</span>Veículos</div>
+<div class="category" onclick="abrir('casas')"><span>⌂</span>Casas</div>
+<div class="category" onclick="abrir('cpf')"><span>▤</span>CPF</div>
+<div class="category" onclick="abrir('skins')"><span>♙</span>Skins</div>
+<div class="category" onclick="abrir('combos')"><span>✦</span>Combos</div>
+</div>
+
+<div class="heading" id="heading">
+<div><h2 id="titulo">Planos VIP</h2><p>Confira os produtos disponíveis nesta categoria.</p></div>
+<span class="count" id="count"></span>
+</div>
+
+<section id="produtos"></section>
+<div class="empty" id="empty">Nenhum produto encontrado.</div>
+<div id="admin"></div>
+</main>
+
+<footer class="footer"><span>LITORAL RJ © 2026</span><span>ROLEPLAY STORE</span></footer>
+</div>
+
+<div class="modal" id="modalPagamento">
+ <div class="pagamento">
+  <h2>Finalizar compra</h2>
+  <p class="sub">Preencha os dados, realize o PIX e envie o comprovante. Seu pedido fica reservado por 24 horas.</p>
+  <div class="pixbox"><span>Produto:</span><b id="pagProduto"></b><span style="display:block;margin-top:8px">Valor:</span><strong id="pagValor"></strong><span>Chave PIX:</span><strong>81996967034</strong><button onclick="copiarPix()">COPIAR CHAVE PIX</button></div>
+  <label>Nome do player</label><input id="playerNome" placeholder="Nome no servidor" maxlength="60">
+  <label>CPF</label><input id="playerCPF" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" oninput="mascaraCPF(this)">
+  <label>Comprovante de pagamento</label><input id="comprovante" type="file" accept="image/*">
+  <div id="pagMsg" class="error"></div>
+  <button class="confirmar" onclick="enviarPedido()">ENVIAR PEDIDO</button>
+  <button class="cancelar" onclick="fecharPagamento()">CANCELAR</button>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+// COLE A CONFIGURACAO DO SEU PROJETO FIREBASE AQUI
+const firebaseConfig={
+ apiKey:"COLE_SUA_API_KEY",
+ authDomain:"SEU_PROJETO.firebaseapp.com",
+ databaseURL:"https://SEU_PROJETO-default-rtdb.firebaseio.com",
+ projectId:"SEU_PROJETO",
+ storageBucket:"SEU_PROJETO.appspot.com",
+ messagingSenderId:"SEU_MESSAGING_SENDER_ID",
+ appId:"SEU_APP_ID"
+};
+let db,storage,online=false;
+const firebasePronto=Object.values(firebaseConfig).every(v=>v&&!String(v).includes("COLE_")&&!String(v).includes("SEU_PROJETO"));
+if(firebasePronto){
+ try{firebase.initializeApp(firebaseConfig);db=firebase.database();storage=firebase.storage();firebase.auth().signInAnonymously().then(()=>{online=true;iniciarSync()}).catch(e=>alert("Firebase Auth: "+e.message));}
+ catch(e){console.error(e);}
+}
+const padrao={
+vips:[
+{nome:"Sócio Cria",valor:"100,00",bio:"MAIS POPULAR",foto:"",icone:"♛"},
+{nome:"Sócio Ouro",valor:"70,00",bio:"DESTAQUE",foto:"",icone:"✦"},
+{nome:"Sócio Premium",valor:"50,00",bio:"PREMIUM",foto:"",icone:"❖"}
+],
+veiculos:[{nome:"Veículo VIP",valor:"35,00",bio:"EXCLUSIVO",foto:"",icone:"🚘"}],
+casas:[{nome:"Casa VIP",valor:"45,00",bio:"PROPRIEDADE",foto:"",icone:"⌂"}],
+cpf:[{nome:"CPF VIP",valor:"20,00",bio:"ESPECIAL",foto:"",icone:"▤"}],
+skins:[{nome:"Skin VIP",valor:"25,00",bio:"PERSONALIZE",foto:"",icone:"♙"}],
+combos:[{nome:"Combo Litoral",valor:"120,00",bio:"COMBO ESPECIAL",foto:"",icone:"✦"}]
+};
+let dados=padrao;
+let categoria="vips",autenticado=false,carrinho=0;
+const $=id=>document.getElementById(id);
+const nomes={vips:"Planos VIP",veiculos:"Veículos VIP",casas:"Casas VIP",cpf:"CPF VIP",skins:"Skins VIP",combos:"Combos VIP"};
+let compraAtual=null,listaPedidos=[];
+const PIX="81996967034";
+function salvar(){if(online)db.ref("litoral/produtos").set(dados);else localStorage.setItem("litoralProdutos",JSON.stringify(dados))}
+function iniciarSync(){
+ db.ref("litoral/produtos").on("value",snap=>{let val=snap.val();if(val){dados=val;render();if(autenticado)editor()}else db.ref("litoral/produtos").set(padrao);});
+ db.ref("litoral/pedidos").on("value",snap=>{listaPedidos=Object.values(snap.val()||{});renderPedidos()});
+}
+function abrir(cat,btn){categoria=cat;document.querySelectorAll(".nav button,.category").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");$("titulo").textContent=cat==="admin"?"Área Administrativa":nomes[cat];$("admin").innerHTML="";render()}
+function render(){if(categoria==="admin"){$("heading").style.display="none";$ ("produtos").style.display="none";$ ("empty").style.display="none";if(!autenticado){loginTela();return}painel();return}$ ("heading").style.display="flex";$ ("admin").innerHTML="";$ ("produtos").style.display="grid";let busca=$("pesquisa").value.toLowerCase();let itens=(dados[categoria]||[]).filter(p=>p.nome.toLowerCase().includes(busca));$("count").textContent=itens.length+" produto(s)";$ ("empty").style.display=itens.length?"none":"block";$ ("produtos").innerHTML=itens.map(p=>`<article class="card"><div class="photo" style="${p.foto?'background-image:url('+p.foto+')':''}">${p.foto?'':'<span class="symbol">'+(p.icone||'📦')+'</span>'}</div><div class="info"><span class="badge">${esc(p.bio||"LITORAL RJ")}</span><h3>${esc(p.nome)}</h3><p>Produto oficial da loja Litoral RJ.</p><div class="price">R$ ${esc(p.valor)} <small>BRL</small></div><button class="buy" onclick="comprar('${categoria}',${(dados[categoria]||[]).indexOf(p)})">ADQUIRIR PRODUTO　→</button></div></article>`).join("")}
+function loginTela(){$("admin").innerHTML=`<div class="login"><div class="lock">🔐</div><h2>Acesso administrativo</h2><p>Entre com a senha para gerenciar a loja.</p><input id="senha" type="password" placeholder="Senha de administrador"><button onclick="login()">ENTRAR NO PAINEL</button><div id="erro" class="error"></div></div>`}
+function login(){if($("senha").value==="250212"){autenticado=true;painel()}else $("erro").textContent="Senha incorreta."}
+function painel(){$("admin").innerHTML=`<div class="admin-box"><div class="admin-title"><div><h2>Painel administrativo</h2><p>Gerencie produtos e compras em áreas separadas.</p></div><span>ADMIN</span></div><div class="admin-tabs"><button class="admin-tab active" onclick="abaAdm('produtos',this)">PRODUTOS</button><button class="admin-tab" onclick="abaAdm('compras',this)">COMPRAS / PEDIDOS</button></div><div id="admProdutos" class="admin-section active"><div class="form-create"><h3>＋ CRIAR NOVO PRODUTO</h3><div class="form-grid"><div><label>Categoria</label><select id="novaCategoria"><option value="vips">VIPs</option><option value="veiculos">Veículos VIPs</option><option value="casas">Casas VIPs</option><option value="cpf">CPF VIP</option><option value="skins">Skin VIP</option><option value="combos">Combos VIPs</option></select></div><div><label>Nome</label><input id="novoNome" placeholder="Nome do produto"></div><div><label>Preço</label><input id="novoValor" placeholder="Ex: 50,00"><label>Bio (20 caracteres)</label><input id="novaBio" maxlength="20" placeholder="Descrição curta"></div><div><label>Imagem</label><input id="novaFoto" type="file" accept="image/*"></div></div><button class="create" onclick="criar()">＋ CRIAR PRODUTO</button><div id="createMsg" class="msg"></div></div><div class="admin-box"><h3>PRODUTOS CADASTRADOS</h3><select id="catEdit" onchange="editor()"><option value="vips">VIPs</option><option value="veiculos">Veículos</option><option value="casas">Casas</option><option value="cpf">CPF</option><option value="skins">Skins</option><option value="combos">Combos</option></select><div id="itensEdit"></div><button class="save" onclick="salvarEdicoes()">SALVAR ALTERAÇÕES</button><div id="saveMsg" class="msg"></div></div></div><div id="admCompras" class="admin-section"><div class="admin-box"><h3>PRODUTOS COMPRADOS / PEDIDOS</h3><p>Pedidos compartilhados entre administradores; removidos ao entregar ou após 24 horas.</p><div id="listaPedidos" class="order-list"></div></div></div><button class="logout" onclick="autenticado=false;abrir('vips')">SAIR DA ÁREA ADM</button></div>`;editor();renderPedidos()}
+function abaAdm(aba,btn){document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');$(aba==='produtos'?'admProdutos':'admCompras').classList.add('active');if(aba==='compras')renderPedidos()}
+async function uploadFoto(file,path){if(!file)return "";if(online){let ref=storage.ref(path+"/"+Date.now()+"_"+file.name);await ref.put(file);return await ref.getDownloadURL()}return await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)})}
+async function criar(){let cat=$("novaCategoria").value,nome=$("novoNome").value.trim(),valor=$("novoValor").value.trim(),bio=$("novaBio").value.trim(),file=$("novaFoto").files[0];if(!nome||!valor){$("createMsg").textContent="Preencha nome e preço.";return}let p={nome,valor,bio,foto:"",icone:"📦"};try{p.foto=await uploadFoto(file,"produtos");add(cat,p)}catch(e){$("createMsg").textContent="Erro ao enviar imagem: "+e.message}}
+function add(cat,p){(dados[cat]||(dados[cat]=[])).push(p);salvar();$("novoNome").value="";$("novoValor").value="";$("novaBio").value="";$("novaFoto").value="";$("createMsg").textContent="Produto salvo para todos os administradores!";editor()}
+function editor(){let cat=$("catEdit").value;$("itensEdit").innerHTML=(dados[cat]||[]).map((p,i)=>`<div class="admin-item"><div class="preview" id="prev${i}" style="${p.foto?'background-image:url('+p.foto+')':''}">${p.foto?'':'📦'}</div><label>Nome do produto</label><input id="nome${i}" value="${esc(p.nome)}"><label>Preço</label><input id="valor${i}" value="${esc(p.valor)}"><label>Bio</label><input id="bio${i}" maxlength="20" value="${esc(p.bio||'')}"><label>Imagem</label><input type="file" accept="image/*" onchange="foto(event,${i},'${cat}')"><button class="remove" onclick="remover('${cat}',${i})">REMOVER ANÚNCIO</button></div>`).join("")||"<p style='color:#8296ad;padding:15px'>Nenhum produto nesta categoria.</p>"}
+async function foto(e,i,cat){let f=e.target.files[0];if(!f)return;try{let url=await uploadFoto(f,"produtos");dados[cat][i].foto=url;$("prev"+i).style.backgroundImage=`url('${url}')`;$ ("prev"+i).textContent="";salvar()}catch(err){alert("Falha ao enviar imagem: "+err.message)}}
+function remover(cat,i){if(confirm("Deseja remover este anúncio?")){dados[cat].splice(i,1);salvar();editor()}}
+function salvarEdicoes(){let cat=$("catEdit").value;(dados[cat]||[]).forEach((p,i)=>{p.nome=$("nome"+i).value.trim();p.valor=$("valor"+i).value.trim();p.bio=$("bio"+i).value.slice(0,20)});salvar();$("saveMsg").textContent="Alterações sincronizadas para todos!"}
+function esc(t){return String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function pedidos(){return listaPedidos}
+function salvarPedidos(lista){if(online){let obj={};lista.forEach(p=>obj[p.id]=p);db.ref("litoral/pedidos").set(obj)}else localStorage.setItem("litoralPedidos",JSON.stringify(lista))}
+function comprar(cat,i){let p=(dados[cat]||[])[i];if(!p)return;compraAtual={categoria:cat,nome:p.nome,valor:p.valor};$("pagProduto").textContent=p.nome;$("pagValor").textContent="R$ "+p.valor;$("playerNome").value="";$("playerCPF").value="";$("comprovante").value="";$("pagMsg").textContent="";$("modalPagamento").classList.add("aberto")}
+function fecharPagamento(){$("modalPagamento").classList.remove("aberto")}
+function copiarPix(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PIX).then(()=>alert("Chave PIX copiada!"));else{let t=document.createElement("textarea");t.value=PIX;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert("Chave PIX copiada!")}}
+function mascaraCPF(el){let v=el.value.replace(/\D/g,"").slice(0,11);v=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");el.value=v}
+async function enviarPedido(){let nome=$("playerNome").value.trim(),cpf=$("playerCPF").value.trim(),file=$("comprovante").files[0];if(!compraAtual)return;if(!nome||cpf.replace(/\D/g,"").length!==11||!file){$("pagMsg").textContent="Preencha nome, CPF e comprovante.";return}if(file.size>4*1024*1024){$("pagMsg").textContent="Comprovante acima de 4MB.";return}try{let comprovante=await uploadFoto(file,"comprovantes"),agora=Date.now(),p={id:String(agora)+Math.random().toString(16).slice(2,7),produto:compraAtual.nome,valor:compraAtual.valor,categoria:compraAtual.categoria,player:nome,cpf,comprovante,criado:agora,expira:agora+86400000,finalizado:false};if(online)await db.ref("litoral/pedidos/"+p.id).set(p);else{let arr=JSON.parse(localStorage.getItem("litoralPedidos")||"[]");arr.unshift(p);localStorage.setItem("litoralPedidos",JSON.stringify(arr));listaPedidos=arr}carrinho++;$("carrinho").textContent=carrinho;fecharPagamento();alert("Pedido enviado! Expira em 24 horas.");compraAtual=null;renderPedidos()}catch(e){$("pagMsg").textContent="Falha ao salvar pedido: "+e.message}}
+function dataHora(ts){return new Date(ts).toLocaleString("pt-BR")}
+function renderPedidos(){let el=$("listaPedidos");if(!el)return;let agora=Date.now(),lista=pedidos().filter(p=>!p.finalizado&&agora<p.expira);if(lista.length!==pedidos().length)salvarPedidos(lista);if(!lista.length){el.innerHTML='<div class="orders-empty">Nenhuma compra pendente.</div>';return}el.innerHTML=lista.map(p=>`<article class="order"><div class="order-top"><b>${esc(p.produto)} · R$ ${esc(p.valor)}</b><span class="order-status">PENDENTE</span></div><div class="order-details"><b>Player:</b> ${esc(p.player)}<br><b>CPF:</b> ${esc(p.cpf)}<br><b>Categoria:</b> ${esc(p.categoria)}<br><b>Pedido:</b> ${dataHora(p.criado)}<br><b>Expira:</b> ${dataHora(p.expira)}</div>${p.comprovante?`<a href="${p.comprovante}" target="_blank"><img src="${p.comprovante}" alt="Comprovante"></a>`:'<p>Sem comprovante</p>'}<div class="order-actions"><button class="finish-order" onclick="finalizarPedido('${p.id}')">FINALIZAR / ENTREGUE</button><button class="delete-order" onclick="removerPedido('${p.id}')">REMOVER</button></div></article>`).join("")}
+function finalizarPedido(id){if(!confirm("Confirmar entrega? Vai remover para todos os administradores."))return;if(online)db.ref("litoral/pedidos/"+id).remove();else salvarPedidos(pedidos().filter(p=>p.id!==id));renderPedidos()}
+function removerPedido(id){if(!confirm("Remover este pedido para todos?"))return;if(online)db.ref("litoral/pedidos/"+id).remove();else salvarPedidos(pedidos().filter(p=>p.id!==id));renderPedidos()}
+
+if(!firebasePronto){dados=JSON.parse(localStorage.getItem("litoralProdutos")||"null")||padrao;listaPedidos=JSON.parse(localStorage.getItem("litoralPedidos")||"[]");}
+render();
+setInterval(()=>{const lista=pedidos().filter(p=>!p.finalizado&&Date.now()<p.expira);if(lista.length!==pedidos().length)salvarPedidos(lista)},60000);
+</script>
+</body>
+</html>
